@@ -1,0 +1,33 @@
+//npm create vite novabank-react -- --template react  // command for creating the react project
+// node -v
+// What React
+// why used the react
+// how React Works 
+// singale page application
+//The Virtual DOM
+// One Way data flow
+// Fouur piller oif react js 
+// Components
+// JSX (Javascript Xml)
+//propes
+// state and Hook
+1.usedEffect % Side Effects
+1).Pure Render Function  -: A Recat components main job is taking proprs + state and returing the JSX.
+During renderiong. It should never make network calls, start timers ,or write to localStorage FileSystemDirectoryHandle  
+(because rendering runs doens of times)
+2).sideEffect- : Any action that reaches outside Recats components rendering cycle 
+-such as calling fetch to an API, reading/writing localstrorage setting setTimeout setIntrval or changing the documnet.title.
+3)useEffect(setFu, [depedencies]): A built in recat hook that run your side effect code after recat finishing the painting the screen
+and re-run it only when a vlue inside the [dependencies] changes.
+2.The 3 depedencies Array Pattern
+| Syntax            | when does Effect Run                                                                                     | Real-World Use cases                                                                 |
+|---------------------|-------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
+| useEffect(()=>{},   | Once on mount (When component first appears on screen)                                          | Fetching intial API data on pageload
+| [])                 | React updates only the changed parts of the DOM.                                                | Auto-saving transatiction to localStorage
+| useEffect(()=>{...},|on mount + every time transatiction changes                                                      | Debugging or synching external DOM libaries
+|[transatiction]      |
+|useEffect(()=> {...} |After every single render (Rare-avoide for API calls)
+|(No array))
+3. Why Cleanup Function Matter(return () => {...})
+   When user type in a serach box ("s"->"sa"->""sas") each keystroke sheduls a setTimout API call.
+   returing Cleanup Function from useEffect tell react: Befor running the the next effect (or when the component unmount), cancle the priouse timer(cleneTimeout);
