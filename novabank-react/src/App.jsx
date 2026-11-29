@@ -1,20 +1,22 @@
 import React, { useState } from "react";// Reusable Presentational Child Component (Receives data via Props)
-function SummaryCard({ label, amount, accentColor }) {
-  return (
-    <div
-      style={{
-        flex: 1,
-        padding: "14px",
-        borderRadius: "8px",
-        border: "1px solid #cbd5e1",
-        backgroundColor: "#f8fafc"
-      }}
-    >
-      <span style={{ fontSize: "0.85rem", color: "#475569" }}>{label}</span>
-      <h3 style={{ margin: "6px 0 0", color: accentColor }}>₹{amount.toLocaleString("en-IN")}</h3>
-    </div>
-  );
-}
+import SummaryCard from "./componets/SummaryCard.jsx";
+// function SummaryCard({ label, amount, accentColor }) {
+//   console.log(`Rendering SummaryCard for ${label}, Amount: ${amount}, Accent Color: ${accentColor}`); // Debugging render behavior
+//   return (
+//     <div
+//       style={{
+//         flex: 1,
+//         padding: "14px",
+//         borderRadius: "8px",
+//         border: "1px solid #cbd5e1",
+//         backgroundColor: "#f8fafc"
+//       }}
+//     >
+//       <span style={{ fontSize: "0.85rem", color: "#475569" }}>{label}</span>
+//       <h3 style={{ margin: "6px 0 0", color: accentColor }}>₹{amount.toLocaleString("en-IN")}</h3>
+//     </div>
+//   );
+// }
 
 function App() {
   // 1. SOURCE OF TRUTH STATE (Minimal data required to represent the app)
@@ -22,6 +24,7 @@ function App() {
     { id: "TXN-101", remark: "Opening Balance", type: "CREDIT", amount: 15000, date: "27 Nov 2026" },
     { id: "TXN-102", remark: "Cloud Hosting Bill", type: "DEBIT", amount: 2500, date: "27 Nov 2026" }
   ]);
+  console.log("Rendering App component with transactions:", transactions); // Debugging render behavior
 
   // 2. CONTROLLED FORM & UI FILTER STATE
   const [type, setType] = useState("CREDIT");
@@ -29,7 +32,7 @@ function App() {
   const [amount, setAmount] = useState("");
   const [activeFilter, setActiveFilter] = useState("ALL");
   const [errorMsg, setErrorMsg] = useState("");
-
+  console.log("Form State - Type:", type, "Remark:", remark, "Amount:", amount, "Active Filter:", activeFilter, "Error Message:", errorMsg); // Debugging render behavior
   // 3. DERIVED STATE (Calculated automatically on every render — zero extra useState needed)
   const totalDeposits = transactions
     .filter((txn) => txn.type === "CREDIT")
@@ -48,6 +51,7 @@ function App() {
 
   // 4. EVENT HANDLERS (Immutable state transitions)
   const handleFormSubmit = (e) => {
+    console.log("Form submitted with values:", { type, remark, amount, activeFilter, errorMsg }); // Debugging form submission
     e.preventDefault(); // Stop browser form reload
     const parsedAmount = Number(amount);
 
